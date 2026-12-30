@@ -125,5 +125,7 @@ def check_not_ready(context: Context) -> None:
 def check_missing_file(context: Context) -> None:
     result = context["result"]
     assert result.exit_code != 0
-    out = (result.stdout + result.stderr).lower()
+    # Rich can wrap the message across box borders after a long file path.
+    message = (result.stdout + result.stderr).lower().replace("│", " ")
+    out = " ".join(message.split())
     assert "no such file" in out or "does not exist" in out
